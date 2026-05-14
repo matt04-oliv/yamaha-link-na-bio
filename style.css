@@ -1,0 +1,454 @@
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #003087;
+    --blue-mid: #0055b3;
+    --blue-light: #1a75d1;
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --gray-light: #f0f2f5;
+    --gray-mid: #c8cdd6;
+  }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    background: var(--blue);
+    padding: 48px 28px 36px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    background: var(--blue-light);
+    border-radius: 50%;
+    opacity: 0.18;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 180px; height: 180px;
+    background: var(--black);
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+
+  .logo-wrap {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .logo-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--white);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+  }
+
+  .logo-icon svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    letter-spacing: 3px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .tagline {
+    position: relative;
+    z-index: 2;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 20px;
+  }
+
+  .divider-line {
+    width: 48px;
+    height: 2px;
+    background: var(--white);
+    opacity: 0.3;
+    margin: 0 auto 20px;
+    border-radius: 2px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .store-badge {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .store-badge .dot {
+    width: 7px; height: 7px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+  }
+
+  /* CONTENT */
+  .content {
+    padding: 28px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* CARD */
+  .card {
+    background: #141414;
+    border: 1px solid #222;
+    border-radius: 18px;
+    padding: 22px;
+  }
+
+  .card-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #222;
+  }
+
+  /* HORÁRIOS */
+  .hours-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hour-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #1c1c1c;
+    border-radius: 10px;
+    border-left: 3px solid transparent;
+  }
+
+  .hour-row.today {
+    border-left-color: var(--blue-light);
+    background: rgba(26,117,209,0.08);
+  }
+
+  .hour-row.closed {
+    opacity: 0.45;
+  }
+
+  .day-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .today-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: var(--blue-mid);
+    color: var(--white);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .hour-time {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.65);
+  }
+
+  /* VENDEDORES */
+  .seller-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--blue);
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--white);
+    transition: transform 0.18s, background 0.18s;
+    width: 100%;
+  }
+
+  .seller-btn:hover {
+    background: var(--blue-mid);
+    transform: translateY(-2px);
+  }
+
+  .seller-btn:active {
+    transform: scale(0.98);
+  }
+
+  .seller-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+
+  .seller-info {
+    flex: 1;
+    text-align: left;
+  }
+
+  .seller-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+
+  .seller-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1.5px;
+    line-height: 1;
+    color: var(--white);
+  }
+
+  .seller-arrow {
+    width: 32px;
+    height: 32px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .seller-arrow svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sellers-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* LOCALIZAÇÃO */
+  .map-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    background: #141414;
+    border: 1px solid #222;
+    border-radius: 18px;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--white);
+    transition: border-color 0.18s, transform 0.18s;
+  }
+
+  .map-btn:hover {
+    border-color: var(--blue-mid);
+    transform: translateY(-2px);
+  }
+
+  .map-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--blue);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .map-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .map-info {
+    flex: 1;
+  }
+
+  .map-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 4px;
+  }
+
+  .map-address {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.4;
+  }
+
+  .map-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 2px;
+  }
+
+  .map-arrow {
+    width: 32px;
+    height: 32px;
+    background: #222;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 0 20px 32px;
+    text-align: center;
+  }
+
+  .footer-text {
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.5px;
+  }
+
+  /* FADE IN */
+  .card, .map-btn {
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.1s; }
+  .card:nth-child(2) { animation-delay: 0.2s; }
+  .card:nth-child(3) { animation-delay: 0.28s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── DESKTOP ─────────────────────────────────────────── */
+  @media (min-width: 600px) {
+    body {
+      background: #050505;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+      /* fundo decorativo sutil com padrão de linhas */
+      background-image:
+        linear-gradient(rgba(0,48,135,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,48,135,0.07) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .page {
+      max-width: 440px;
+      min-height: auto;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid #1a1a1a;
+      box-shadow:
+        0 0 0 1px rgba(0,48,135,0.18),
+        0 32px 80px rgba(0,0,0,0.7),
+        0 8px 24px rgba(0,48,135,0.15);
+    }
+
+    .hero {
+      padding: 52px 36px 40px;
+    }
+
+    .content {
+      padding: 32px 28px 44px;
+    }
+
+    .footer {
+      padding: 0 28px 36px;
+    }
+  }

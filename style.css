@@ -261,9 +261,14 @@
     min-width: 46px;
     border-radius: 16px;
     object-fit: cover;
+    object-position: center center;
     background: rgba(255,255,255,0.12);
     box-shadow: 0 12px 30px rgba(0,0,0,0.18);
     flex-shrink: 0;
+  }
+
+  .seller-avatar--jessica {
+    object-position: center 35%;
   }
 
   .seller-info {
